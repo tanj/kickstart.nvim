@@ -894,10 +894,7 @@ require('lazy').setup({
           -- filetypes = { 'markdown', 'org', 'tex', 'restructuredtext' },
           settings = {
             ltex = {
-              language = {
-                'en-US',
-                'en-GB',
-              },
+              language = 'auto',
             },
           },
           on_attach = function(client, bufnr)
@@ -1129,6 +1126,7 @@ require('lazy').setup({
       -- Add/delete/replace surroundings (brackets, quotes, etc.)
       --
       -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
+      -- - saiw( - [S]urround [A]dd [I]nner [W]ord [(]Paren AND inner padding space
       -- - sd'   - [S]urround [D]elete [']quotes
       -- - sr)'  - [S]urround [R]eplace [)] [']
       require('mini.surround').setup()

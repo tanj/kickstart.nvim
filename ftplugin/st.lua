@@ -20,3 +20,10 @@ vim.bo.commentstring = '// %s'
 
 local ft = require 'Comment.ft'
 ft.set('st', { '//%s', '(*%s*)' })
+
+vim.api.nvim_create_autocmd('BufWritePost', {
+  buffer = 0, -- Attach only to buffers of this filetype
+  callback = function()
+    vim.system({ '/usr/bin/ctags', '-R', '.' }, { detach = true })
+  end,
+})

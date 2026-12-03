@@ -7,6 +7,7 @@ vim.filetype.add {
     enum = 'st',
     itf = 'st',
     meth = 'st',
+    prop = 'st',
   },
 }
 

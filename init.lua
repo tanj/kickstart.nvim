@@ -302,6 +302,14 @@ end
 local rtp = vim.opt.rtp
 rtp:prepend(lazypath)
 
+-- [[ Custom Command ]]
+vim.api.nvim_create_user_command('SpacesToTabs', function(opts)
+  local range = opts.range == 0 and '%' or (opts.line1 .. ',' .. opts.line2)
+  vim.cmd(range .. [[!perl -pe 's/(?:\G|^)    /\t/g']])
+end, {
+  range = true,
+  desc = 'Convert leading groups of 4 spaces to tabs',
+})
 -- [[ Configure and install plugins ]]
 --
 --  To check the current status of your plugins, run

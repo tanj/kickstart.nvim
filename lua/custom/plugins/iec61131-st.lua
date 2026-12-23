@@ -8,6 +8,7 @@ vim.filetype.add {
     itf = 'st',
     meth = 'st',
     prop = 'st',
+    alias = 'st',
   },
 }
 
